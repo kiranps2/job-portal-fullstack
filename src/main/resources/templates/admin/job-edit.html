@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments/layout :: head('Edit Job')}"></head>
+<body>
+<div class="admin-shell">
+    <aside th:replace="~{admin/fragments/layout :: sidebar(${activeMenu})}"></aside>
+
+    <div class="main-area">
+        <header th:replace="~{admin/fragments/layout :: topbar('Edit Job', 'Update an existing job listing')}"></header>
+
+        <main class="page-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Editing Job #<span th:text="${job.id}">101</span> &mdash; <span th:text="${job.title}">Title</span></h2>
+                    <a th:href="@{/admin/jobs}" class="btn btn-secondary btn-sm">&larr; Back to Jobs</a>
+                </div>
+
+                <div class="card-body">
+                    <form th:action="@{/admin/jobs/{id}/edit(id=${job.id})}" th:object="${job}" method="post">
+                        <div th:replace="~{admin/fragments/job-form :: fields}"></div>
+
+                        <div class="form-actions">
+                            <a th:href="@{/admin/jobs/{id}/delete(id=${job.id})}" class="btn btn-outline-danger">Delete Job</a>
+                            <a th:href="@{/admin/jobs}" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

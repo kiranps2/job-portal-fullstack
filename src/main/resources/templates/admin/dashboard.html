@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments/layout :: head('Admin Home')}"></head>
+<body>
+<div class="admin-shell">
+    <aside th:replace="~{admin/fragments/layout :: sidebar(${activeMenu})}"></aside>
+
+    <div class="main-area">
+        <header th:replace="~{admin/fragments/layout :: topbar('Admin Home', 'Platform overview with dummy in-memory records')}"></header>
+
+        <main class="page-content">
+            <div th:replace="~{admin/fragments/layout :: alerts}"></div>
+
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Jobs</div>
+                    <div class="kpi-value" th:text="${totalJobs}">5</div>
+                    <div class="kpi-meta"><span th:text="${activeJobs}">3</span> active listings</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Draft Listings</div>
+                    <div class="kpi-value" th:text="${draftJobs}">1</div>
+                    <div class="kpi-meta">Waiting to be published</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Registered Users</div>
+                    <div class="kpi-value" th:text="${totalUsers}">6</div>
+                    <div class="kpi-meta"><span th:text="${activeUsers}">4</span> active accounts</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Applications</div>
+                    <div class="kpi-value" th:text="${totalApplicants}">157</div>
+                    <div class="kpi-meta">Across all job postings</div>
+                </div>
+            </section>
+
+            <section class="quick-actions">
+                <a th:href="@{/admin/jobs/upload}" class="quick-tile">
+                    <div>
+                        <strong>Upload New Job</strong>
+                        <span>Create and publish a new opening</span>
+                    </div>
+                    <span class="quick-arrow">&rarr;</span>
+                </a>
+                <a th:href="@{/admin/jobs}" class="quick-tile">
+                    <div>
+                        <strong>Manage Jobs</strong>
+                        <span>Edit, filter, or delete postings</span>
+                    </div>
+                    <span class="quick-arrow">&rarr;</span>
+                </a>
+                <a th:href="@{/admin/users}" class="quick-tile">
+                    <div>
+                        <strong>View Users</strong>
+                        <span>Inspect job seekers &amp; recruiters</span>
+                    </div>
+                    <span class="quick-arrow">&rarr;</span>
+                </a>
+            </section>
+
+            <section class="dashboard-split">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Recent Job Postings</h2>
+                        <a th:href="@{/admin/jobs}" class="btn btn-secondary btn-sm">View All Jobs</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>Job Role</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="job : ${recentJobs}">
+                                <td>
+                                    <span class="item-title" th:text="${job.title}">Java Developer</span>
+                                    <span class="item-sub" th:text="${job.company} + ' • ' + ${job.location}">Company • Location</span>
+                                </td>
+                                <td>
+                                    <span class="badge badge-neutral" th:text="${job.employmentType}">Full-time</span>
+                                </td>
+                                <td>
+                                    <span class="badge"
+                                          th:text="${job.status}"
+                                          th:classappend="${job.status == 'Active'} ? ' badge-active' : (${job.status == 'Draft'} ? ' badge-draft' : ' badge-closed')">
+                                        Active
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="action-group">
+                                        <a th:href="@{/admin/jobs/{id}/edit(id=${job.id})}" class="btn btn-secondary btn-sm">Edit</a>
+                                        <a th:href="@{/admin/jobs/{id}/delete(id=${job.id})}" class="btn btn-outline-danger btn-sm">Delete</a>
+                                    </div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Recent Users</h2>
+                        <a th:href="@{/admin/users}" class="btn btn-secondary btn-sm">View All Users</a>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="user : ${recentUsers}">
+                                <td>
+                                    <div class="user-cell">
+                                        <div class="user-avatar" th:text="${user.initials}">AS</div>
+                                        <div>
+                                            <span class="item-title" th:text="${user.fullName}">Aarav Sharma</span>
+                                            <span class="item-sub" th:text="${user.email}">aarav@example.com</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="badge badge-info" th:text="${user.role}">Job Seeker</span>
+                                </td>
+                                <td>
+                                    <span class="badge"
+                                          th:text="${user.status}"
+                                          th:classappend="${user.status == 'Active'} ? ' badge-active' : (${user.status == 'Pending'} ? ' badge-pending' : ' badge-suspended')">
+                                        Active
+                                    </span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

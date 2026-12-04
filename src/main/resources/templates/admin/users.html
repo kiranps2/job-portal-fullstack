@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments/layout :: head('View Users')}"></head>
+<body>
+<div class="admin-shell">
+    <aside th:replace="~{admin/fragments/layout :: sidebar(${activeMenu})}"></aside>
+
+    <div class="main-area">
+        <header th:replace="~{admin/fragments/layout :: topbar('View Users', 'Inspect registered job seekers, recruiters, and admins')}"></header>
+
+        <main class="page-content">
+            <div th:replace="~{admin/fragments/layout :: alerts}"></div>
+
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">Total Users</div>
+                    <div class="kpi-value" th:text="${totalUsers}">6</div>
+                    <div class="kpi-meta">Dummy portal accounts</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Active Accounts</div>
+                    <div class="kpi-value" th:text="${activeUsers}">4</div>
+                    <div class="kpi-meta">Currently enabled</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Filtered Results</div>
+                    <div class="kpi-value" th:text="${#lists.size(users)}">6</div>
+                    <div class="kpi-meta">Matching current view</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Data Source</div>
+                    <div class="kpi-value" style="font-size: 20px; margin-top: 12px;">In-Memory</div>
+                    <div class="kpi-meta">No DB connection required</div>
+                </div>
+            </section>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>Portal Users Directory</h2>
+                </div>
+
+                <form method="get" th:action="@{/admin/users}" class="filter-bar">
+                    <input type="text" name="keyword" th:value="${keyword}" placeholder="Search by name, email, or city...">
+
+                    <select name="role">
+                        <option value="ALL" th:selected="${selectedRole == 'ALL'}">All Roles</option>
+                        <option value="Job Seeker" th:selected="${selectedRole == 'Job Seeker'}">Job Seeker</option>
+                        <option value="Recruiter" th:selected="${selectedRole == 'Recruiter'}">Recruiter</option>
+                        <option value="Admin" th:selected="${selectedRole == 'Admin'}">Admin</option>
+                    </select>
+
+                    <select name="status">
+                        <option value="ALL" th:selected="${selectedStatus == 'ALL'}">All Statuses</option>
+                        <option value="Active" th:selected="${selectedStatus == 'Active'}">Active</option>
+                        <option value="Pending" th:selected="${selectedStatus == 'Pending'}">Pending</option>
+                        <option value="Suspended" th:selected="${selectedStatus == 'Suspended'}">Suspended</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+                    <a th:href="@{/admin/users}" class="btn btn-secondary btn-sm">Reset</a>
+                </form>
+
+                <div class="table-wrap" th:if="${!#lists.isEmpty(users)}">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Role</th>
+                            <th>Location</th>
+                            <th>Skills / Focus</th>
+                            <th>Applications</th>
+                            <th>Joined</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="user : ${users}">
+                            <td th:text="'#' + ${user.id}">#201</td>
+                            <td>
+                                <div class="user-cell">
+                                    <div class="user-avatar" th:text="${user.initials}">AS</div>
+                                    <div>
+                                        <span class="item-title" th:text="${user.fullName}">Aarav Sharma</span>
+                                        <span class="item-sub" th:text="${user.email}">aarav@example.com</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge badge-info" th:text="${user.role}">Job Seeker</span>
+                            </td>
+                            <td th:text="${user.location}">Bengaluru, India</td>
+                            <td th:text="${user.skills}">Java, Spring Boot</td>
+                            <td th:text="${user.appliedJobsCount}">6</td>
+                            <td th:text="${user.joinedDate}">2026-10-12</td>
+                            <td>
+                                <span class="badge"
+                                      th:text="${user.status}"
+                                      th:classappend="${user.status == 'Active'} ? ' badge-active' : (${user.status == 'Pending'} ? ' badge-pending' : ' badge-suspended')">
+                                    Active
+                                </span>
+                            </td>
+                            <td>
+                                <form th:action="@{/admin/users/{id}/toggle-status(id=${user.id})}" method="post">
+                                    <button type="submit"
+                                            class="btn btn-sm"
+                                            th:classappend="${user.status == 'Active'} ? ' btn-outline-danger' : ' btn-secondary'"
+                                            th:text="${user.status == 'Active'} ? 'Suspend' : 'Activate'">
+                                        Suspend
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" th:if="${#lists.isEmpty(users)}">
+                    <p>No dummy users match your filter criteria.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

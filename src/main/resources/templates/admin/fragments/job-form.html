@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="fields">
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="title">Job Title</label>
+            <input type="text" id="title" th:field="*{title}" class="form-control"
+                   placeholder="e.g. Senior Java Spring Boot Developer" required>
+        </div>
+
+        <div class="form-group">
+            <label for="company">Company Name</label>
+            <input type="text" id="company" th:field="*{company}" class="form-control"
+                   placeholder="e.g. CloudScale Technologies" required>
+        </div>
+
+        <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" th:field="*{location}" class="form-control"
+                   placeholder="e.g. Bengaluru, India (Hybrid)" required>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Department / Category</label>
+            <input type="text" id="category" th:field="*{category}" class="form-control"
+                   placeholder="e.g. Engineering, Design, Marketing" required>
+        </div>
+
+        <div class="form-group">
+            <label for="employmentType">Employment Type</label>
+            <select id="employmentType" th:field="*{employmentType}" class="form-control">
+                <option value="Full-time">Full-time</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Remote">Remote</option>
+                <option value="Internship">Internship</option>
+                <option value="Contract">Contract</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="experienceLevel">Experience Level</label>
+            <input type="text" id="experienceLevel" th:field="*{experienceLevel}" class="form-control"
+                   placeholder="e.g. 2-4 Years">
+        </div>
+
+        <div class="form-group">
+            <label for="salaryRange">Salary Range</label>
+            <input type="text" id="salaryRange" th:field="*{salaryRange}" class="form-control"
+                   placeholder="e.g. $40,000 - $60,000">
+        </div>
+
+        <div class="form-group">
+            <label for="status">Listing Status</label>
+            <select id="status" th:field="*{status}" class="form-control">
+                <option value="Active">Active</option>
+                <option value="Draft">Draft</option>
+                <option value="Closed">Closed</option>
+            </select>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="description">Job Description</label>
+            <textarea id="description" th:field="*{description}" class="form-control"
+                      placeholder="Describe responsibilities, team context, and role expectations..." required></textarea>
+        </div>
+
+        <div class="form-group full-width">
+            <label for="requirements">Key Requirements &amp; Skills</label>
+            <textarea id="requirements" th:field="*{requirements}" class="form-control"
+                      placeholder="e.g. Java 21, Spring Boot, REST APIs, Git..."></textarea>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

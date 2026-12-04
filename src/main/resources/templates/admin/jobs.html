@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments/layout :: head('Manage Jobs')}"></head>
+<body>
+<div class="admin-shell">
+    <aside th:replace="~{admin/fragments/layout :: sidebar(${activeMenu})}"></aside>
+
+    <div class="main-area">
+        <header th:replace="~{admin/fragments/layout :: topbar('Manage Jobs', 'Search, edit, or delete job listings')}"></header>
+
+        <main class="page-content">
+            <div th:replace="~{admin/fragments/layout :: alerts}"></div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>All Job Listings (<span th:text="${#lists.size(jobs)}">0</span>)</h2>
+                    <a th:href="@{/admin/jobs/upload}" class="btn btn-primary btn-sm">+ Upload New Job</a>
+                </div>
+
+                <form method="get" th:action="@{/admin/jobs}" class="filter-bar">
+                    <input type="text" name="keyword" th:value="${keyword}" placeholder="Search by title, company, or location...">
+
+                    <select name="type">
+                        <option value="ALL" th:selected="${selectedType == 'ALL'}">All Job Types</option>
+                        <option value="Full-time" th:selected="${selectedType == 'Full-time'}">Full-time</option>
+                        <option value="Part-time" th:selected="${selectedType == 'Part-time'}">Part-time</option>
+                        <option value="Remote" th:selected="${selectedType == 'Remote'}">Remote</option>
+                        <option value="Internship" th:selected="${selectedType == 'Internship'}">Internship</option>
+                        <option value="Contract" th:selected="${selectedType == 'Contract'}">Contract</option>
+                    </select>
+
+                    <select name="status">
+                        <option value="ALL" th:selected="${selectedStatus == 'ALL'}">All Statuses</option>
+                        <option value="Active" th:selected="${selectedStatus == 'Active'}">Active</option>
+                        <option value="Draft" th:selected="${selectedStatus == 'Draft'}">Draft</option>
+                        <option value="Closed" th:selected="${selectedStatus == 'Closed'}">Closed</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+                    <a th:href="@{/admin/jobs}" class="btn btn-secondary btn-sm">Reset</a>
+                </form>
+
+                <div class="table-wrap" th:if="${!#lists.isEmpty(jobs)}">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Job Title &amp; Company</th>
+                            <th>Category</th>
+                            <th>Type</th>
+                            <th>Salary</th>
+                            <th>Applicants</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="job : ${jobs}">
+                            <td th:text="'#' + ${job.id}">#101</td>
+                            <td>
+                                <span class="item-title" th:text="${job.title}">Senior Java Developer</span>
+                                <span class="item-sub" th:text="${job.company} + ' • ' + ${job.location}">CloudScale • Bengaluru</span>
+                            </td>
+                            <td th:text="${job.category}">Engineering</td>
+                            <td>
+                                <span class="badge badge-neutral" th:text="${job.employmentType}">Full-time</span>
+                            </td>
+                            <td th:text="${job.salaryRange}">$45,000 - $65,000</td>
+                            <td th:text="${job.applicantsCount}">42</td>
+                            <td>
+                                <span class="badge"
+                                      th:text="${job.status}"
+                                      th:classappend="${job.status == 'Active'} ? ' badge-active' : (${job.status == 'Draft'} ? ' badge-draft' : ' badge-closed')">
+                                    Active
+                                </span>
+                            </td>
+                            <td>
+                                <div class="action-group">
+                                    <a th:href="@{/admin/jobs/{id}/edit(id=${job.id})}" class="btn btn-secondary btn-sm">Edit</a>
+                                    <a th:href="@{/admin/jobs/{id}/delete(id=${job.id})}" class="btn btn-outline-danger btn-sm">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" th:if="${#lists.isEmpty(jobs)}">
+                    <p>No dummy jobs match your filter criteria.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>
