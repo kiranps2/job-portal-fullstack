@@ -1,14 +1,25 @@
 package com.example.MiniJob.model;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.index.Indexed;
 
+@Document(collection = "users")
 public class PortalUser {
+
+    @Id
     private Long id;
     private String fullName;
+    @Indexed(unique = true)
     private String email;
+
+    @JsonIgnore
+    private String password;
     private String role;
     private String status;
     private String location;
     private String joinedDate;
-    private int appliedJobsCount;
+    private int appliedJobsCount= 0;
     private String skills;
 
     public PortalUser() {
@@ -50,6 +61,13 @@ public class PortalUser {
     public void setEmail(String email) {
         this.email = email;
     }
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
 
     public String getRole() {
         return role;
@@ -83,11 +101,11 @@ public class PortalUser {
         this.joinedDate = joinedDate;
     }
 
-    public int getAppliedJobsCount() {
+        public Integer getAppliedJobsCount() {
         return appliedJobsCount;
     }
 
-    public void setAppliedJobsCount(int appliedJobsCount) {
+    public void setAppliedJobsCount(Integer appliedJobsCount) {
         this.appliedJobsCount = appliedJobsCount;
     }
 
