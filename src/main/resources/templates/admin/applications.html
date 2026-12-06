@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{admin/fragments/layout :: head('Job Applications')}"></head>
+
+<body>
+
+<div class="admin-shell">
+
+    <!-- Sidebar -->
+    <aside th:replace="~{admin/fragments/layout :: sidebar(${activeMenu})}"></aside>
+
+    <div class="main-area">
+
+        <!-- Topbar -->
+        <header th:replace="~{admin/fragments/layout :: topbar('Job Applications', 'View and manage job applicants')}"></header>
+
+        <main class="page-content">
+
+            <!-- Success and error messages -->
+            <div th:replace="~{admin/fragments/layout :: alerts}"></div>
+
+            <!-- Applications Section -->
+            <section class="card">
+
+                <div class="card-header">
+
+                    <h2>All Applications</h2>
+
+                    <span class="badge badge-info"
+                          th:text="${totalApplications} + ' Applications'">
+                        0 Applications
+                    </span>
+
+                </div>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                        <tr>
+                            <th>Applicant</th>
+                            <th>Email</th>
+                            <th>Job Applied</th>
+                            <th>Company</th>
+                            <th>Applied Date</th>
+                            <th>Status</th>
+                            <th>Update Status</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+
+                        <!-- Display all applications -->
+                        <!-- IMPORTANT: Use 'app', not 'application' -->
+
+                        <tr th:each="app : ${applications}">
+
+                            <!-- Applicant Name -->
+                            <td>
+                                <span class="item-title"
+                                      th:text="${app.userName}">
+                                    Arun Kumar
+                                </span>
+                            </td>
+
+                            <!-- Applicant Email -->
+                            <td th:text="${app.userEmail}">
+                                arun@gmail.com
+                            </td>
+
+                            <!-- Job Title -->
+                            <td th:text="${app.jobTitle}">
+                                Java Developer
+                            </td>
+
+                            <!-- Company -->
+                            <td th:text="${app.company}">
+                                ABC Company
+                            </td>
+
+                            <!-- Applied Date -->
+                            <td th:text="${app.appliedDate}">
+                                2026-12-06
+                            </td>
+
+                            <!-- Application Status -->
+                            <td>
+                                <span class="badge badge-info"
+                                      th:text="${app.status}">
+                                    Pending
+                                </span>
+                            </td>
+
+                            <!-- Update Application Status -->
+                            <td>
+
+                                <form method="post"
+                                      th:action="@{/admin/applications/{id}/status(id=${app.id})}">
+
+                                    <select name="status" required>
+
+                                        <option value="Pending"
+                                                th:selected="${app.status == 'Pending'}">
+                                            Pending
+                                        </option>
+
+                                        <option value="Shortlisted"
+                                                th:selected="${app.status == 'Shortlisted'}">
+                                            Shortlisted
+                                        </option>
+
+                                        <option value="Selected"
+                                                th:selected="${app.status == 'Selected'}">
+                                            Selected
+                                        </option>
+
+                                        <option value="Rejected"
+                                                th:selected="${app.status == 'Rejected'}">
+                                            Rejected
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit"
+                                            class="btn btn-secondary btn-sm">
+                                        Update
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        <!-- Empty Applications Message -->
+                        <tr th:if="${#lists.isEmpty(applications)}">
+
+                            <td colspan="7"
+                                style="text-align:center; padding:30px;">
+
+                                No applications received yet.
+
+                            </td>
+
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+</body>
+</html>

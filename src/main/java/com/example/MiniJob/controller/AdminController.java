@@ -2,6 +2,9 @@ package com.example.MiniJob.controller;
 
 import com.example.MiniJob.model.Job;
 import com.example.MiniJob.service.AdminDummyService;
+
+import java.util.List;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,14 +13,19 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-
+import com.example.MiniJob.service.ApplicationService;
+import com.example.MiniJob.model.Application;
 @Controller
 public class AdminController {
 
     private final AdminDummyService adminDummyService;
+    private final ApplicationService applicationService;
+    public AdminController(
+        AdminDummyService adminDummyService,
+        ApplicationService applicationService) {
 
-    public AdminController(AdminDummyService adminDummyService) {
-        this.adminDummyService = adminDummyService;
+    this.adminDummyService = adminDummyService;
+    this.applicationService = applicationService;
     }
 
     @GetMapping("/")
@@ -157,4 +165,33 @@ public class AdminController {
         redirectAttributes.addFlashAttribute("successMessage", "Updated status for user #" + id + ".");
         return "redirect:/admin/users";
     }
+    // View all job applications
+@GetMapping("/admin/applications")
+public String viewApplications(Model model) {
+
+    List<Application> applications =
+            applicationService.getAllApplications();
+
+    model.addAttribute("activeMenu", "applications");
+    model.addAttribute("pageTitle", "Job Applications");
+    model.addAttribute("applications", applications);
+    model.addAttribute("totalApplications", applications.size());
+
+    return "admin/applications";
+}
+
+// Update application status
+@PostMapping("/admin/applications/{id}/status")
+public String updateApplicationStatus(
+        @PathVariable Long id,
+        @RequestParam String status,
+        RedirectAttributes redirectAttributes) {
+
+    applicationService.updateStatus(id, status);
+
+    redirectAttributes.addFlashAttribute(
+            "successMessage", "Application status updated successfully.");
+
+    return "redirect:/admin/applications";
+}
 }
