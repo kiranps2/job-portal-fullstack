@@ -1,3 +1,4 @@
+
 package com.example.MiniJob.security;
 
 import com.example.MiniJob.repository.RevokedTokenRepository;
@@ -42,9 +43,16 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             FilterChain filterChain)
             throws ServletException, IOException {
 
+        // Allow browser CORS preflight requests
+        if ("OPTIONS".equalsIgnoreCase(request.getMethod())) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
         String authorizationHeader =
                 request.getHeader("Authorization");
 
+        // No JWT token: continue to the next filter
         if (authorizationHeader == null
                 || !authorizationHeader.startsWith("Bearer ")) {
 
@@ -56,14 +64,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         try {
 
+            // Check whether the token has been logged out
             String tokenHash = jwtService.hashToken(token);
 
-            // Reject logged-out tokens
             if (revokedTokenRepository.existsByTokenHash(tokenHash)) {
                 filterChain.doFilter(request, response);
                 return;
             }
 
+            // Authenticate the user if not already authenticated
             if (SecurityContextHolder.getContext().getAuthentication() == null) {
 
                 Claims claims = jwtService.extractAllClaims(token);
@@ -96,6 +105,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         } catch (JwtException | IllegalArgumentException e) {
 
+            // Invalid or expired JWT
             SecurityContextHolder.clearContext();
         }
 
