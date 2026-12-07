@@ -40,7 +40,7 @@ function Navbar() {
                     <ul className="navbar-nav mx-auto gap-lg-3">
                         <li className="nav-item">
                             <NavLink className="nav-link" to="/">
-                                <Homee></Homee>
+                                Home
                             </NavLink>
                         </li>
 
