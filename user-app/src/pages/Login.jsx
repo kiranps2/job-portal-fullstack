@@ -47,7 +47,7 @@ function Login() {
                         </div>
 
                         <h2>Welcome Back</h2>
-                        <p className="text-muted">Login to your MiniJob account</p>
+                        <p className="text-muted">Login to your MiniJob account fast</p>
                     </div>
 
                     {error && <div className="alert alert-danger">{error}</div>}
