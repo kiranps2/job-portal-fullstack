@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments/layout :: head('Upload Job')}"></head>
+<body>
+<div class="admin-shell">
+    <aside th:replace="~{admin/fragments/layout :: sidebar(${activeMenu})}"></aside>
+
+    <div class="main-area">
+        <header th:replace="~{admin/fragments/layout :: topbar('Upload New Job', 'Create a new job listing (stored in-memory without database)')}"></header>
+
+        <main class="page-content">
+            <div class="card">
+                <div class="card-header">
+                    <h2>Job Posting Details</h2>
+                    <a th:href="@{/admin/jobs}" class="btn btn-secondary btn-sm">&larr; Back to Jobs</a>
+                </div>
+
+                <div class="card-body">
+                    <form th:action="@{/admin/jobs/upload}" th:object="${job}" method="post">
+                        <div th:replace="~{admin/fragments/job-form :: fields}"></div>
+
+                        <div class="form-actions">
+                            <a th:href="@{/admin/jobs}" class="btn btn-secondary">Cancel</a>
+                            <button type="submit" class="btn btn-primary">Publish Job</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>

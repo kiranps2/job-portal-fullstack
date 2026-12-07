@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{admin/fragments/layout :: head('Delete Job')}"></head>
+<body>
+<div class="admin-shell">
+    <aside th:replace="~{admin/fragments/layout :: sidebar(${activeMenu})}"></aside>
+
+    <div class="main-area">
+        <header th:replace="~{admin/fragments/layout :: topbar('Delete Job', 'Confirm removal of job listing from dummy store')}"></header>
+
+        <main class="page-content">
+            <div class="card delete-panel">
+                <div class="card-header">
+                    <h2>Confirm Job Deletion</h2>
+                    <a th:href="@{/admin/jobs}" class="btn btn-secondary btn-sm">&larr; Back to Jobs</a>
+                </div>
+
+                <div class="card-body">
+                    <div class="danger-banner">
+                        <strong>Are you sure you want to delete this job posting?</strong>
+                        <span>This will remove the dummy record from the in-memory list for the current session.</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div class="detail-label">Job ID</div>
+                        <div class="detail-value" th:text="'#' + ${job.id}">#101</div>
+
+                        <div class="detail-label">Title</div>
+                        <div class="detail-value" th:text="${job.title}">Senior Java Developer</div>
+
+                        <div class="detail-label">Company</div>
+                        <div class="detail-value" th:text="${job.company}">CloudScale Technologies</div>
+
+                        <div class="detail-label">Location</div>
+                        <div class="detail-value" th:text="${job.location}">Bengaluru, India</div>
+
+                        <div class="detail-label">Type</div>
+                        <div class="detail-value" th:text="${job.employmentType}">Full-time</div>
+
+                        <div class="detail-label">Status</div>
+                        <div class="detail-value" th:text="${job.status}">Active</div>
+
+                        <div class="detail-label">Applicants</div>
+                        <div class="detail-value" th:text="${job.applicantsCount}">42</div>
+                    </div>
+
+                    <form th:action="@{/admin/jobs/{id}/delete(id=${job.id})}" method="post" class="form-actions">
+                        <a th:href="@{/admin/jobs}" class="btn btn-secondary">Cancel</a>
+                        <a th:href="@{/admin/jobs/{id}/edit(id=${job.id})}" class="btn btn-secondary">Edit Instead</a>
+                        <button type="submit" class="btn btn-danger">Confirm Delete</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+</body>
+</html>
