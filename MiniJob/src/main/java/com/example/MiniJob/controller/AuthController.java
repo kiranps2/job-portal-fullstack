@@ -1,13 +1,16 @@
+
 package com.example.MiniJob.controller;
 
 import com.example.MiniJob.dto.RegisterRequest;
 import com.example.MiniJob.dto.LoginRequest;
 import com.example.MiniJob.dto.AuthResponse;
+import com.example.MiniJob.dto.UpdateProfileRequest;
+import com.example.MiniJob.dto.UpdateProfileResponse;
+import com.example.MiniJob.dto.ChangePasswordRequest;
 
 import com.example.MiniJob.model.PortalUser;
 
 import com.example.MiniJob.repository.PortalUserRepository;
-import com.example.MiniJob.security.JwtService;
 import com.example.MiniJob.service.AuthService;
 
 import org.springframework.http.HttpStatus;
@@ -24,16 +27,13 @@ public class AuthController {
 
     private final AuthService authService;
     private final PortalUserRepository userRepository;
-    private final JwtService jwtService;
 
     public AuthController(
             AuthService authService,
-            PortalUserRepository userRepository,
-            JwtService jwtService) {
+            PortalUserRepository userRepository) {
 
         this.authService = authService;
         this.userRepository = userRepository;
-        this.jwtService = jwtService;
     }
 
     // REGISTER
@@ -56,7 +56,7 @@ public class AuthController {
         return ResponseEntity.ok(authService.login(request));
     }
 
-    // PROFILE
+    // GET PROFILE
     @GetMapping("/profile")
     public ResponseEntity<PortalUser> profile(
             Authentication authentication) {
@@ -66,6 +66,42 @@ public class AuthController {
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         return ResponseEntity.ok(user);
+    }
+
+    // UPDATE PROFILE
+    @PutMapping("/profile")
+    public ResponseEntity<UpdateProfileResponse> updateProfile(
+            Authentication authentication,
+            @RequestHeader("Authorization") String authorization,
+            @RequestBody UpdateProfileRequest request) {
+
+        String token = authorization.substring(7).trim();
+
+        UpdateProfileResponse response = authService.updateProfile(
+                authentication.getName(),
+                token,
+                request
+        );
+
+        return ResponseEntity.ok(response);
+    }
+
+    // CHANGE PASSWORD
+    @PutMapping("/change-password")
+    public ResponseEntity<AuthResponse> changePassword(
+            Authentication authentication,
+            @RequestHeader("Authorization") String authorization,
+            @RequestBody ChangePasswordRequest request) {
+
+        String token = authorization.substring(7).trim();
+
+        AuthResponse response = authService.changePassword(
+                authentication.getName(),
+                token,
+                request
+        );
+
+        return ResponseEntity.ok(response);
     }
 
     // LOGOUT
